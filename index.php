@@ -27,7 +27,7 @@ session_start();
 
 <div class="mt-3">
     <a href="login.php" class="btn btn-primary me-2">Iniciar Sesión</a>
-    <a href="registro_usuario.php" class="btn btn-success">Registrar Usuario</a>
+    
 </div>
 
 </div>

@@ -1,5 +1,30 @@
 <?php
+session_start();
 include("conexion.php");
+
+if(!isset($_SESSION['usuario'])){
+    header("Location: login.php");
+    exit();
+}
+
+$correo_sesion = $_SESSION['usuario'];
+
+$stmt = $conexion->prepare("SELECT tipo_usuario FROM usuarios WHERE correo=?");
+$stmt->bind_param("s", $correo_sesion);
+$stmt->execute();
+$res = $stmt->get_result();
+
+if($res->num_rows == 0){
+    header("Location: dashboard_usuario.php");
+    exit();
+}
+
+$user = $res->fetch_assoc();
+
+if($user['tipo_usuario'] != 'Administrador'){
+    header("Location: dashboard_usuario.php");
+    exit();
+}
 
 if(isset($_POST['nombre'])){
 
@@ -9,18 +34,38 @@ if(isset($_POST['nombre'])){
     $correo = $_POST['correo'];
     $password = $_POST['password'];
 
-    // 🔐 Encriptar contraseña
-    $password_hash = password_hash($password, PASSWORD_DEFAULT);
+    if(empty($nombre) || empty($apellido) || empty($correo) || empty($password)){
+        $error = "Todos los campos son obligatorios";
+    } 
+    elseif(!filter_var($correo, FILTER_VALIDATE_EMAIL)){
+        $error = "Correo inválido";
+    }
+    elseif($tipo_usuario != "Administrador"){
+        $error = "Tipo de usuario inválido";
+    } 
+    else {
 
-    // 💾 Insertar en la base de datos
-    $sql = "INSERT INTO usuarios (nombre, apellido, tipo_usuario, correo, password) 
-            VALUES ('$nombre', '$apellido', '$tipo_usuario', '$correo', '$password_hash')";
+        $stmt = $conexion->prepare("SELECT id FROM usuarios WHERE correo=?");
+        $stmt->bind_param("s", $correo);
+        $stmt->execute();
+        $resultado = $stmt->get_result();
 
-    if(mysqli_query($conexion, $sql)){
-        header("Location: usuarios.php");
-        exit();
-    } else {
-        $error = "Error al registrar usuario";
+        if($resultado->num_rows > 0){
+            $error = "El correo ya está registrado";
+        } else {
+
+            $password_hash = password_hash($password, PASSWORD_DEFAULT);
+
+            $stmt = $conexion->prepare("INSERT INTO usuarios (nombre, apellido, tipo_usuario, correo, password) VALUES (?,?,?,?,?)");
+            $stmt->bind_param("sssss", $nombre, $apellido, $tipo_usuario, $correo, $password_hash);
+
+            if($stmt->execute()){
+                header("Location: usuarios.php");
+                exit();
+            } else {
+                $error = "Error al registrar usuario";
+            }
+        }
     }
 }
 ?>
@@ -28,13 +73,9 @@ if(isset($_POST['nombre'])){
 <!DOCTYPE html>
 <html>
 <head>
-
 <title>Nuevo Usuario</title>
-
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
 <link rel="stylesheet" href="estilos.css">
-
 </head>
 
 <body class="bg-light">

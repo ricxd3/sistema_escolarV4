@@ -2,7 +2,6 @@
 session_start();
 include("conexion.php");
 
-// 🔴 MOSTRAR ERRORES (IMPORTANTE)
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
@@ -13,7 +12,6 @@ if(isset($_POST['correo'])){
     $correo = $_POST['correo'];
     $password = $_POST['password'];
 
-    // 🔍 BUSCAR EN USUARIOS
     $sql = "SELECT * FROM usuarios WHERE correo='$correo'";
     $resultado = mysqli_query($conexion, $sql);
 

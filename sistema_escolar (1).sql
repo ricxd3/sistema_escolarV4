@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 01-04-2026 a las 18:49:38
+-- Tiempo de generación: 01-04-2026 a las 22:02:32
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -142,7 +142,8 @@ CREATE TABLE `usuarios` (
 INSERT INTO `usuarios` (`id`, `nombre`, `apellido`, `tipo_usuario`, `correo`, `password`, `id_administrativo`) VALUES
 (3, 'javier', 'mora', 'Administrador', 'javier@gmail.com', '$2y$10$1QOVZ81GzuDj8vioFG8eR.oT9hzR7WFRf.Z2mPsPPME6Z65thpX/e', NULL),
 (5, 'ricardo', 'carancio', 'Administrador', 'ricardo.carancio@correoaiep.cl', '$2y$10$63ZwCRZjDdMKPx2uI91loO9nYxLVaqXek2/iskob9fi5Y.IFBx7bi', NULL),
-(6, 'pillo', 'mondo', 'Administrador', 'jaja@gmail.com', '$2y$10$XI6fVSoOeuzt6bZmLNpbfOoGmVNwtDeWlc9WGZXup/qHJwU30Xuru', NULL);
+(6, 'pillo', 'mondo', 'Administrador', 'jaja@gmail.com', '$2y$10$XI6fVSoOeuzt6bZmLNpbfOoGmVNwtDeWlc9WGZXup/qHJwU30Xuru', NULL),
+(10, 'marta', 'gallardo', 'Docente', 'adios@gmail.cl', '$2y$10$HsvuYv66OtjYtRg4sVdPOO71sg6mhWJAyROJusb8HwCxwqW8S2dPm', NULL);
 
 --
 -- Índices para tablas volcadas
@@ -214,7 +215,7 @@ ALTER TABLE `notas`
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- Restricciones para tablas volcadas
