@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 01-04-2026 a las 22:02:32
+-- Tiempo de generación: 01-04-2026 a las 22:41:00
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -54,22 +54,18 @@ CREATE TABLE `alumnos` (
   `telefono_alumno` varchar(20) DEFAULT NULL,
   `anio_escolar` varchar(20) DEFAULT NULL,
   `asignatura` varchar(100) DEFAULT NULL,
-  `id_docente` int(11) DEFAULT NULL
+  `id_docente` int(11) DEFAULT NULL,
+  `foto` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `alumnos`
 --
 
-INSERT INTO `alumnos` (`id`, `nombre_alumno`, `apellido_alumno`, `direccion_alumno`, `telefono_alumno`, `anio_escolar`, `asignatura`, `id_docente`) VALUES
-(5, 'Camilo', 'Zembrano', 'Bolivia', '3873297493', '1', 'Matematicas', NULL),
-(6, 'Juan', 'Moya', 'PERU', '3432532532', '1', 'Matematicas', NULL),
-(7, 'Electro', 'Zars', 'Polimsang', '320394', '1', 'Informatica', NULL),
-(8, 'Martin', 'sosa', 'Guatemala', '3523532', '2025', 'Biologia', NULL),
-(9, 'alejandro', 'mart', 'lima', '33353553', '1', 'Matematicas', NULL),
-(10, 'Elton', 'Lo', 'manit', '34324', '1', 'Informatica', NULL),
-(11, 'mateo', 's', 'ñol', '24324', '2025', 'Matematicas', NULL),
-(12, 'Pedro', 'Gomez', 'Calle 123', '987654321', '1° Medio', 'Matemáticas', 1);
+INSERT INTO `alumnos` (`id`, `nombre_alumno`, `apellido_alumno`, `direccion_alumno`, `telefono_alumno`, `anio_escolar`, `asignatura`, `id_docente`, `foto`) VALUES
+(14, 'ricardo', 'carancio', 'hola', '1111111111', '2025', 'arte', NULL, 'fotos/1775075942_1775074401_LOP_Pinocchio_29.jpg'),
+(15, 'javier', 'mora', 'Bolivia ', '12345678', '2025', 'educacion fisica', NULL, 'fotos/1775075979_1775074388_Rem_Anime.jpg'),
+(16, 'camilo', 'zamorano', 'chile', '12345678', '2025', 'matemáticas ', NULL, 'fotos/1775076031_1775073379_i-dont-know-why-but-the-way-she-looks-at-us-is-giving-me-a-v0-29ryf2h11nbf1.jpg');
 
 -- --------------------------------------------------------
 
@@ -197,7 +193,7 @@ ALTER TABLE `administrativos`
 -- AUTO_INCREMENT de la tabla `alumnos`
 --
 ALTER TABLE `alumnos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT de la tabla `docentes`

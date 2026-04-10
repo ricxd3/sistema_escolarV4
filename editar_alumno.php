@@ -16,13 +16,30 @@ if(isset($_POST['actualizar'])){
     $anio = $_POST['anio'];
     $asignatura = $_POST['asignatura'];
 
+    $rutaFoto = $fila['foto'];
+
+    if(!empty($_FILES['foto']['name'])){
+        $nombreFoto = time() . "_" . $_FILES['foto']['name'];
+        $rutaTemp = $_FILES['foto']['tmp_name'];
+        $nuevaRuta = "fotos/" . $nombreFoto;
+
+        if(file_exists($rutaFoto)){
+            unlink($rutaFoto);
+        }
+
+        move_uploaded_file($rutaTemp, $nuevaRuta);
+
+        $rutaFoto = $nuevaRuta;
+    }
+
     $update = "UPDATE alumnos SET 
         nombre_alumno='$nombre',
         apellido_alumno='$apellido',
         direccion_alumno='$direccion',
         telefono_alumno='$telefono',
         anio_escolar='$anio',
-        asignatura='$asignatura'
+        asignatura='$asignatura',
+        foto='$rutaFoto'
         WHERE id=$id";
 
     mysqli_query($conexion, $update);
@@ -39,11 +56,9 @@ if(isset($_POST['actualizar'])){
 <link rel="stylesheet" href="estilos.css">
 </head>
 
-<body class="container mt-5">
-
 <h2>Editar Alumno</h2>
 
-<form method="POST">
+<form method="POST" enctype="multipart/form-data">
 
     <input type="text" name="nombre" class="form-control mb-2" 
     value="<?php echo $fila['nombre_alumno']; ?>" placeholder="Nombre">
@@ -62,6 +77,11 @@ if(isset($_POST['actualizar'])){
 
     <input type="text" name="asignatura" class="form-control mb-2" 
     value="<?php echo $fila['asignatura']; ?>" placeholder="Asignatura">
+
+    <p>Foto actual:</p>
+    <img src="<?php echo $fila['foto']; ?>" width="80" height="80" style="border-radius:50%; object-fit:cover;" class="mb-2">
+
+    <input type="file" name="foto" class="form-control mb-3">
 
     <button type="submit" name="actualizar" class="btn btn-primary">
         Guardar Cambios

@@ -10,15 +10,13 @@
 
 </head>
 
-<body>
-
 <h2>Registrar Alumno</h2>
 
-<form action="guardar_alumno.php" method="POST">
+<form action="guardar_alumno.php" method="POST" enctype="multipart/form-data">
 
-<input type="text" name="nombre" class="form-control mb-3" placeholder="Nombre Alumno">
+<input type="text" name="nombre" class="form-control mb-3" placeholder="Nombre Alumno" required>
 
-<input type="text" name="apellido" class="form-control mb-3" placeholder="Apellido Alumno">
+<input type="text" name="apellido" class="form-control mb-3" placeholder="Apellido Alumno" required>
 
 <input type="text" name="direccion" class="form-control mb-3" placeholder="Dirección">
 
@@ -27,6 +25,8 @@
 <input type="text" name="anio" class="form-control mb-3" placeholder="Año Escolar">
 
 <input type="text" name="asignatura" class="form-control mb-3" placeholder="Asignatura">
+
+<input type="file" name="foto" class="form-control mb-3" required>
 
 <button class="btn btn-primary">Guardar</button>
 

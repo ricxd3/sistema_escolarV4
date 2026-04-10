@@ -28,7 +28,6 @@ $resultado = mysqli_query($conexion,$sql);
 
 </head>
 
-
 <h2>Gestión de Alumnos</h2>
 
 <a href="nuevo_alumno.php" class="btn btn-success mb-3">Nuevo Alumno</a>
@@ -55,6 +54,7 @@ $resultado = mysqli_query($conexion,$sql);
 <th>Dirección</th>
 <th>Teléfono</th>
 <th>Año</th>
+<th>Foto</th>
 <th>Acciones</th>
 </tr>
 
@@ -67,6 +67,10 @@ $resultado = mysqli_query($conexion,$sql);
     <td><?php echo $fila['direccion_alumno'];?></td>
     <td><?php echo $fila['telefono_alumno'];?></td>
     <td><?php echo $fila['anio_escolar'];?></td>
+
+    <td>
+        <img src="<?php echo $fila['foto']; ?>" width="60" height="60">
+    </td>
 
     <td>
         <a href="editar_alumno.php?id=<?php echo $fila['id']; ?>" class="btn btn-warning btn-sm">Editar</a>
